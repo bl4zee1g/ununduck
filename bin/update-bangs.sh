@@ -24,9 +24,12 @@ trap 'rm -f "$tmp"' EXIT
 
 # Kagi-specific: relative URLs (served by kagi.com) or any kagi.com host/domain.
 # Only `!kagi` is kept, as a fixed entry with an absolute URL (appended at the end).
-jq -c '
+CUSTOM_FILE="${CUSTOM_FILE:-$ROOT/custom-bangs.json}"
+
+# Custom bangs go first so they win over Kagi's entry for the same trigger (first match wins in the client).
+jq -c --slurpfile custom "$CUSTOM_FILE" '
   def kagi: test("^([^/]*\\.)?kagi\\.com$");
-  [ .[]
+  $custom[0] + [ .[]
     | select(
         (.u | startswith("/") | not)
         and (.d | kagi | not)

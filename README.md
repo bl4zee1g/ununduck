@@ -14,6 +14,10 @@ Queries with no known bang go to Brave Search by default; each device can pick G
 - Visiting the site itself shows how many bangs the device has, whether the server has a newer
   list, and an "Update bangs" button.
 - Favicon: drop a PNG at `www/favicon.png`. Without one, the tab simply has no icon.
+- Custom bangs: add entries to `custom-bangs.json` (a JSON array, same format as Kagi's entries, e.g.
+  `{"t": "mdn", "u": "https://developer.mozilla.org/en-US/search?q={{{s}}}", "d": "developer.mozilla.org"}`).
+  They are merged in ahead of Kagi's list, so a custom bang wins over a Kagi bang with the same trigger.
+  Run `bin/update-bangs.sh` to publish the change to `www/bangs.json`.
 - Server: a weekly systemd timer pulls the bang repo and rewrites `www/bangs.json`; a small Bun
   server serves `www/` on `127.0.0.1:1338`; nginx terminates TLS and proxies to it.
 
