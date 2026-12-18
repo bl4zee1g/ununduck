@@ -18,11 +18,6 @@ Queries with no known bang go to Brave Search by default; each device can pick G
   `{"t": "mdn", "u": "https://developer.mozilla.org/en-US/search?q={{{s}}}", "d": "developer.mozilla.org"}`).
   They are merged in ahead of Kagi's list, so a custom bang wins over a Kagi bang with the same trigger.
   Run `bin/update-bangs.sh` to publish the change to `www/bangs.json`.
-- Discover a bang from a site: `bun run bin/add-bang.ts <url>` reads the page's OpenSearch
-  description metadata (`<link rel="search" type="application/opensearchdescription+xml">`) or, failing
-  that, its HTML GET search form, then writes the bang to `custom-bangs.json` and runs
-  `bin/update-bangs.sh`. Options: `--trigger <bang>`, `--replace`, `--dry-run`, `--json`,
-  `--no-publish`. The trigger defaults to the site's domain label (`https://www.example.com` → `!example`).
 - Browser auto-discovery: `www/opensearch.xml` is an OpenSearch description document and the landing
   page links it with `rel="search"`, so browsers can offer to add ununduck as a search engine from
   that metadata. It uses `https://search.bl4zee.dev/?q={searchTerms}`; change the hostname there if
