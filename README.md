@@ -23,9 +23,10 @@ Queries with no known bang go to Brave Search by default; each device can pick G
   that, its HTML GET search form, then writes the bang to `custom-bangs.json` and runs
   `bin/update-bangs.sh`. Options: `--trigger <bang>`, `--replace`, `--dry-run`, `--json`,
   `--no-publish`. The trigger defaults to the site's domain label (`https://www.example.com` → `!example`).
-- Browser auto-discovery: the server exposes `/opensearch.xml` (built from the request's host and
-  `X-Forwarded-Proto`) and the landing page links it with `rel="search"`, so browsers can offer to add
-  ununduck as a search engine from that metadata.
+- Browser auto-discovery: `www/opensearch.xml` is an OpenSearch description document and the landing
+  page links it with `rel="search"`, so browsers can offer to add ununduck as a search engine from
+  that metadata. It uses `https://search.bl4zee.dev/?q={searchTerms}`; change the hostname there if
+  you self-host it elsewhere.
 - Server: a weekly systemd timer pulls the bang repo and rewrites `www/bangs.json`; a small Bun
   server serves `www/` on `127.0.0.1:1338`; nginx terminates TLS and proxies to it.
 
